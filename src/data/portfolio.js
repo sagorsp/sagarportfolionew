@@ -183,24 +183,6 @@ export const experience = [
   remote: true
 },
 {
-  role: "Social Media Manager & Graphic Designer",
-  company: "Mobile Arena",
-  period: "Oct 2026 — Present",
-  duration: "Remote",
-  description:
-    "Managing Mobile Arena’s social media content and visual communication while creating professional promotional graphics, campaign creatives, and branded social media designs. I focus on maintaining a consistent brand identity and producing engaging content that supports marketing and sales.",
-  tags: [
-    "Social Media Management",
-    "Graphic Design",
-    "Content Creation",
-    "Branding",
-    "Social Media Design",
-    "Digital Marketing"
-  ],
-  current: true,
-  remote: true
-  },
-  {
     period: "Jan 2025 — Feb 2026",
     company: "Gadget & Park",
     role: "Social Media Manager",
