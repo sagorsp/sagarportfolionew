@@ -88,7 +88,7 @@ export default function Experience() {
 
         {/* Stats */}
         <div className="mt-20 grid grid-cols-3 gap-5">
-          {[{n:"5+",l:"Years Experience"},{n:"5",l:"Roles Held"},{n:"3+",l:"Industries"}]
+          {[{n:"5+",l:"Years Experience"},{n:"6",l:"Roles Held"},{n:"3+",l:"Industries"}]
             .map((s,i) => <StatBox key={s.l} n={s.n} l={s.l} delay={i*0.08} />)}
         </div>
 

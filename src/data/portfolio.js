@@ -169,7 +169,7 @@ export const experience = [
   company: "Cell X",
   period: "Jul 2026 — Present",
   duration: "Remote",
-  description:
+  desc:
     "Managing Cell X’s social media presence through strategic content planning, engaging campaigns, and professional video editing. I create and optimize short-form video content, promotional reels, and social media creatives to strengthen brand visibility and audience engagement.",
   tags: [
     "Social Media Management",
