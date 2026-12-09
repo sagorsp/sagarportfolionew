@@ -5,7 +5,7 @@ import {
   FiInstagram, FiLinkedin, FiSend, FiCamera, FiPenTool, FiVideo,
   FiGrid, FiTrendingUp, FiEdit3
 } from "react-icons/fi";
-import { personalInfo, skills, tools, projects, experience, brands } from "./data/portfolio";
+import { personalInfo, skills, tools, projects, experience, brands, posters } from "./data/portfolio";
 import { yearsOfExperience } from "./utils/experience";
 import AnimatedNumber from "./components/AnimatedNumber";
 import Tilt from "./components/Tilt";
@@ -17,7 +17,11 @@ const years = yearsOfExperience(experience);
 const stats = personalInfo.stats.map((s) => (s.label === "Years Experience" ? { ...s, number: years } : s));
 
 // One slide per project image (or one image-less slide, which shows the emoji).
-const slides = projects.flatMap((p) => (p.images && p.images.length ? p.images : [null]).map((src) => ({ project: p, src })));
+const posterItems = posters.map((p) => ({
+  id: `poster-${p.file}`, title: p.title, tags: ["Cell X", "Social Media Design"],
+  desc: "Product poster created for Cell X.", emoji: "🖼️", images: [`/work/${p.file}.jpg`],
+}));
+const slides = [...posterItems, ...projects].flatMap((p) => (p.images && p.images.length ? p.images : [null]).map((src) => ({ project: p, src })));
 
 const services = [
   { icon: <FiGrid/>, title: "Social Media Management", text: "Strategy, content planning, community engagement and growth across Facebook, Instagram, TikTok and YouTube." },
@@ -140,7 +144,12 @@ function WorkPage() {
   const openProject = (id) => setOpen(slides.findIndex((sl) => sl.project.id === id));
   const close = useCallback(() => setOpen(null), []);
   return <><main className="page glass"><PageIntro eyebrow="PORTFOLIO" title="Selected" accent="Work" text="A selection of branding, photography, social media and video projects that reflect how I combine visual quality with business goals."/>
-    <section className="section-pad section-block"><div className="project-grid work-grid">{projects.map((p,i)=>{
+    <section className="section-pad section-block"><SectionTitle eyebrow="CELL X" title="Social Media" accent="Posters"/><p className="gallery-note">Product posters designed for Cell X. Tap any poster to view it full size.</p><div className="poster-grid">{posters.map((p,i)=>(
+      <Tilt as="button" type="button" className="poster-tile" key={p.file} aria-label={`View ${p.title}`} onClick={()=>openProject(`poster-${p.file}`)} max={4}>
+        <img src={`/work/thumbs/${p.file}.jpg`} alt={`${p.title} poster`} width={p.w} height={p.h} loading={i<4?"eager":"lazy"} decoding="async"/>
+        <span className="poster-cap">{p.title}</span>
+      </Tilt>))}</div></section>
+    <section className="section-pad section-block"><SectionTitle eyebrow="SERVICES IN ACTION" title="More" accent="Projects"/><div className="project-grid work-grid">{projects.map((p,i)=>{
       const cover = p.images && p.images[0];
       return <Tilt as="article" className="project-card" key={p.id} role="button" tabIndex={0} aria-label={`Open ${p.title}`}
         onClick={()=>openProject(p.id)}

@@ -99,3 +99,15 @@ a{color:inherit}.nav-links a{color:#606579;font-size:12px;font-weight:600;text-d
 /* counters: keep the number's own size/colour (existing ".stat span" rules would otherwise shrink it) */
 .stat strong span,.float-card strong span{font:inherit;color:inherit}
 .stat strong .sr-only,.float-card strong .sr-only{position:absolute;font-size:1px}
+
+/* poster gallery */
+.gallery-note{margin:-14px 0 24px;color:var(--muted);font-size:13px}
+.poster-grid{columns:4 210px;column-gap:14px}
+.poster-tile{display:block;width:100%;break-inside:avoid;margin:0 0 14px;padding:0;border:0;border-radius:18px;overflow:hidden;background:#e9eaf4;cursor:pointer;box-shadow:0 10px 26px rgba(75,79,110,.12);text-align:left}
+.poster-tile img{display:block;width:100%;height:auto;transition:transform .6s ease}
+.poster-tile:hover img{transform:scale(1.05)}
+.poster-tile:focus-visible{outline:2px solid #8a69ee;outline-offset:3px}
+.poster-cap{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;font:700 12px Manrope,sans-serif;color:#fff;background:linear-gradient(transparent,rgba(16,17,30,.75));opacity:0;transform:translateY(8px);transition:opacity .3s ease,transform .3s ease;pointer-events:none}
+.poster-tile:hover .poster-cap,.poster-tile:focus-visible .poster-cap{opacity:1;transform:none}
+@media (hover:none){.poster-cap{display:none}}
+@media(max-width:560px){.poster-grid{columns:2 140px;column-gap:10px}.poster-tile{margin-bottom:10px;border-radius:14px}}

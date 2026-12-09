@@ -236,6 +236,30 @@ export const values = [
 // Names shown in the "Brands I've worked with" strip on the home page.
 export const brands = ["Rockline", "Cell X", "Gadget & Park", "Moments Keeper"];
 
+// Cell X social media posters. Files live in public/work (full size) and public/work/thumbs (grid).
+// To add one more: put name.jpg in both folders, then add a line here.
+export const posters = [
+  { file: "galaxy-s26", title: "Galaxy S26", w: 512, h: 640 },
+  { file: "redmi-note-17-pro-china", title: "Redmi Note 17 Pro (China)", w: 512, h: 640 },
+  { file: "pixel-11-pro-xl", title: "Pixel 11 Pro XL", w: 512, h: 640 },
+  { file: "xiaomi-pad-7", title: "Xiaomi Pad 7", w: 512, h: 640 },
+  { file: "iqoo-neo-12", title: "iQOO Neo12", w: 512, h: 640 },
+  { file: "macbook-neo", title: "MacBook Neo", w: 640, h: 640 },
+  { file: "note-15-pro", title: "Note 15 Pro (China Variant)", w: 640, h: 640 },
+  { file: "oneplus-buds-4-pro", title: "OnePlus Buds 4 Pro", w: 640, h: 640 },
+  { file: "moto-g24", title: "Moto G24", w: 512, h: 640 },
+  { file: "redmi-note-17-pro", title: "Redmi Note 17 Pro", w: 512, h: 640 },
+  { file: "samsung-25w-charger", title: "Samsung 25W Super Fast Charger", w: 640, h: 640 },
+  { file: "oppo-find-x10", title: "OPPO Find X10", w: 512, h: 640 },
+  { file: "honor-600-pro", title: "Honor 600 Pro", w: 512, h: 640 },
+  { file: "redmi-17", title: "Redmi 17", w: 512, h: 640 },
+  { file: "galaxy-a36", title: "Galaxy A36", w: 512, h: 640 },
+  { file: "oppo-reno-15-pro-mini", title: "OPPO Reno15 Pro Mini", w: 512, h: 640 },
+  { file: "nothing-phone-4a-pro", title: "Nothing Phone (4a) Pro", w: 512, h: 640 },
+  { file: "ipad-11th-gen", title: "iPad 11th Gen", w: 512, h: 640 },
+  { file: "cmf-phone-2-pro", title: "CMF Phone 2 Pro", w: 512, h: 640 },
+];
+
 export const filterCategories = [
   { id: "all", label: "All Work" },
   { id: "branding", label: "Branding" },
