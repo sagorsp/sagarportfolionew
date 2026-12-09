@@ -99,6 +99,9 @@ export const tools = [
 export const projects = [
   {
     id: 1,
+    // To show real work, add images to the public/work folder and list them here, e.g.
+    //   images: ["/work/fashion-1.jpg", "/work/fashion-2.jpg"],
+    // The first image becomes the card cover; all of them open in the full-screen viewer.
     emoji: "🛍️",
     title: "Fashion Brand",
     desc: "Complete brand management including social media strategy, product showcases, and online campaigns that boosted sales and community engagement.",
@@ -229,6 +232,9 @@ export const values = [
   { icon: "✨", title: "Creativity", color: "purple", desc: "Pushing boundaries to deliver work that surprises, inspires, and makes a real impact." },
   { icon: "🤝", title: "Connection", color: "pink", desc: "Building authentic relationships between brands and their audiences through storytelling." },
 ];
+
+// Names shown in the "Brands I've worked with" strip on the home page.
+export const brands = ["Rockline", "Cell X", "Gadget & Park", "Moments Keeper"];
 
 export const filterCategories = [
   { id: "all", label: "All Work" },

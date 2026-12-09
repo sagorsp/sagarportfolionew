@@ -1,11 +1,23 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { BrowserRouter, NavLink, Route, Routes, Link, useLocation } from "react-router-dom";
 import {
   FiArrowUpRight, FiMail, FiMapPin, FiMessageCircle, FiFacebook,
   FiInstagram, FiLinkedin, FiSend, FiCamera, FiPenTool, FiVideo,
   FiGrid, FiTrendingUp, FiEdit3
 } from "react-icons/fi";
-import { personalInfo, skills, tools, projects, experience } from "./data/portfolio";
+import { personalInfo, skills, tools, projects, experience, brands } from "./data/portfolio";
+import { yearsOfExperience } from "./utils/experience";
+import AnimatedNumber from "./components/AnimatedNumber";
+import Tilt from "./components/Tilt";
+import Lightbox from "./components/Lightbox";
+import ExperienceTimeline from "./components/ExperienceTimeline";
+
+// Years of experience is worked out from the experience list, so it stays correct on its own.
+const years = yearsOfExperience(experience);
+const stats = personalInfo.stats.map((s) => (s.label === "Years Experience" ? { ...s, number: years } : s));
+
+// One slide per project image (or one image-less slide, which shows the emoji).
+const slides = projects.flatMap((p) => (p.images && p.images.length ? p.images : [null]).map((src) => ({ project: p, src })));
 
 const services = [
   { icon: <FiGrid/>, title: "Social Media Management", text: "Strategy, content planning, community engagement and growth across Facebook, Instagram, TikTok and YouTube." },
@@ -70,8 +82,19 @@ function Home() {
         </div>
         <div className="hero-visual">
           <div className="portrait-card"><img src="/hero.png" alt="Ahamed Sagar"/></div>
-          <div className="float-card exp"><strong>6+</strong><span>Years of Experience</span></div>
+          <div className="float-card exp"><strong><AnimatedNumber value={years} suffix="+"/></strong><span>Years of Experience</span></div>
           <div className="float-card impact"><span>Creative Impact</span><strong>100%</strong><div className="mini-line"/></div>
+        </div>
+      </section>
+
+      <section className="brands section-block" aria-label="Brands I have worked with">
+        <p className="brands-label">Brands I've worked with</p>
+        <div className="brand-marquee">
+          {[0, 1].map((g) => (
+            <div className="brand-track" key={g} aria-hidden={g === 1 ? "true" : undefined}>
+              {[...brands, ...brands, ...brands].map((b, i) => <span className="brand-word" key={`${g}-${i}`}>{b}<i>✦</i></span>)}
+            </div>
+          ))}
         </div>
       </section>
 
@@ -85,7 +108,7 @@ function Home() {
           <Link className="text-link" to="/about">More About Me <FiArrowUpRight/></Link>
         </div>
         <div className="stats-row">
-          {personalInfo.stats.map((s)=><div className="stat glass-soft" key={s.label}><strong>{s.number}{s.suffix}</strong><span>{s.label}</span></div>)}
+          {stats.map((s)=><div className="stat glass-soft" key={s.label}><strong><AnimatedNumber value={s.number} suffix={s.suffix}/></strong><span>{s.label}</span></div>)}
         </div>
       </section>
     </main>
@@ -99,23 +122,34 @@ function PageIntro({eyebrow,title,accent,text}) {
 
 function AboutPage() {
   return <><main className="page glass"><PageIntro eyebrow="ABOUT ME" title="Creative Mind," accent="Visual Storyteller" text={personalInfo.bio[0]}/>
-    <section className="section-pad inner-two section-block"><div className="about-photo glass-soft"><img src="/photo.png" alt="Ahamed Sagar"/></div><div className="about-long"><h3>Designing meaningful visual experiences</h3>{personalInfo.bio.map((p,i)=><p key={i}>{p}</p>)}<div className="stats-row compact">{personalInfo.stats.map((s)=><div className="stat glass-soft" key={s.label}><strong>{s.number}{s.suffix}</strong><span>{s.label}</span></div>)}</div></div></section>
-    <section className="section-pad section-block experience-section"><SectionTitle eyebrow="EXPERIENCE" title="Where I've" accent="Worked"/><div className="experience-grid">{experience.map((e,i)=><article className="experience-card glass-soft" key={`${e.company}-${e.period}`}><div className="experience-card-top"><div className="experience-index">{String(i+1).padStart(2,"0")}</div><div className="experience-period"><span>{e.period}</span><b>{e.duration}</b></div>{e.current && <span className="current-badge">CURRENT</span>}</div><div className="experience-content"><h3>{e.role}</h3><h4>{e.company}</h4><p>{e.desc}</p></div><div className="tags experience-tags">{e.tags.map(t=><span key={t}>{t}</span>)}</div></article>)}</div></section>
-    <section className="section-pad section-block"><SectionTitle eyebrow="CERTIFICATIONS" title="Learning" accent="& Growth"/><div className="cert-grid">{certs.map((c,i)=><div className="cert glass-soft" key={c}><span>0{i+1}</span><h3>{c}</h3><p>Continuous learning to combine creativity with strategy and measurable digital results.</p></div>)}</div></section>
+    <section className="section-pad inner-two section-block"><div className="about-photo glass-soft"><img src="/photo.png" alt="Ahamed Sagar"/></div><div className="about-long"><h3>Designing meaningful visual experiences</h3>{personalInfo.bio.map((p,i)=><p key={i}>{p}</p>)}<div className="stats-row compact">{stats.map((s)=><div className="stat glass-soft" key={s.label}><strong><AnimatedNumber value={s.number} suffix={s.suffix}/></strong><span>{s.label}</span></div>)}</div></div></section>
+    <section className="section-pad section-block experience-section"><SectionTitle eyebrow="EXPERIENCE" title="Where I've" accent="Worked"/><ExperienceTimeline items={experience}/></section>
+    <section className="section-pad section-block"><SectionTitle eyebrow="CERTIFICATIONS" title="Learning" accent="& Growth"/><div className="cert-grid">{certs.map((c,i)=><Tilt className="cert glass-soft" key={c}><span>0{i+1}</span><h3>{c}</h3><p>Continuous learning to combine creativity with strategy and measurable digital results.</p></Tilt>)}</div></section>
   </main><Footer/></>;
 }
 
 function ServicesPage() {
   return <><main className="page glass"><PageIntro eyebrow="WHAT I DO" title="Services" accent="I Offer" text="Creative, content and growth services designed to help brands communicate clearly and look consistently professional."/>
-    <section className="section-pad section-block"><div className="service-grid">{services.map((s)=><article className="service-card glass-soft" key={s.title}><div className="service-icon">{s.icon}</div><h3>{s.title}</h3><p>{s.text}</p><FiArrowUpRight className="corner-arrow"/></article>)}</div></section>
+    <section className="section-pad section-block"><div className="service-grid">{services.map((s)=><Tilt as="article" className="service-card glass-soft" key={s.title}><div className="service-icon">{s.icon}</div><h3>{s.title}</h3><p>{s.text}</p><FiArrowUpRight className="corner-arrow"/></Tilt>)}</div></section>
     <section className="section-pad section-block"><SectionTitle eyebrow="TOOLS & SKILLS" title="Technologies" accent="I Use"/><div className="tool-strip glass-soft">{tools.map(t=><div className="tool" key={t.name}><span>{t.icon}</span><small>{t.name}</small></div>)}</div><div className="skill-grid">{skills.map(s=><div className="skill-pill" key={s.name}><span>{s.name}</span><b>{s.level}%</b><i><u style={{width:`${s.level}%`}}/></i></div>)}</div></section>
   </main><Footer/></>;
 }
 
 function WorkPage() {
+  const [open, setOpen] = useState(null);
+  const openProject = (id) => setOpen(slides.findIndex((sl) => sl.project.id === id));
+  const close = useCallback(() => setOpen(null), []);
   return <><main className="page glass"><PageIntro eyebrow="PORTFOLIO" title="Selected" accent="Work" text="A selection of branding, photography, social media and video projects that reflect how I combine visual quality with business goals."/>
-    <section className="section-pad section-block"><div className="project-grid work-grid">{projects.map((p,i)=><article className="project-card" key={p.id}><div className={`project-thumb p${(i%3)+1}`}><span>{p.emoji}</span><div className="project-mock"><i/><i/><i/></div></div><div className="project-info"><div><h3>{p.title}</h3><small>{p.tags.join(" · ")}</small><p>{p.desc}</p></div><FiArrowUpRight/></div></article>)}</div></section>
-  </main><Footer/></>;
+    <section className="section-pad section-block"><div className="project-grid work-grid">{projects.map((p,i)=>{
+      const cover = p.images && p.images[0];
+      return <Tilt as="article" className="project-card" key={p.id} role="button" tabIndex={0} aria-label={`Open ${p.title}`}
+        onClick={()=>openProject(p.id)}
+        onKeyDown={(e)=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openProject(p.id); } }}>
+        <div className={`project-thumb p${(i%3)+1}`}><span>{p.emoji}</span><div className="project-mock"><i/><i/><i/></div>{cover && <img src={cover} alt="" loading="lazy" onError={(e)=>{ e.currentTarget.style.display="none"; }}/>}</div>
+        <div className="project-info"><div><h3>{p.title}</h3><small>{p.tags.join(" · ")}</small><p>{p.desc}</p></div><FiArrowUpRight/></div>
+      </Tilt>;
+    })}</div></section>
+  </main><Footer/>{open !== null && <Lightbox slides={slides} index={open} onClose={close} onChange={setOpen}/>}</>;
 }
 
 function ProcessPage() {
