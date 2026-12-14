@@ -111,3 +111,10 @@ a{color:inherit}.nav-links a{color:#606579;font-size:12px;font-weight:600;text-d
 .poster-tile:hover .poster-cap,.poster-tile:focus-visible .poster-cap{opacity:1;transform:none}
 @media (hover:none){.poster-cap{display:none}}
 @media(max-width:560px){.poster-grid{columns:2 140px;column-gap:10px}.poster-tile{margin-bottom:10px;border-radius:14px}}
+
+/* clean line icons (replace emoji) */
+.tool span.tool-ico{display:grid;place-items:center;width:42px;height:42px;margin:0 auto 8px;border-radius:13px;background:linear-gradient(135deg,rgba(183,146,255,.2),rgba(117,159,255,.18));border:1px solid rgba(255,255,255,.95);color:#7558d6;font-size:20px;box-shadow:0 6px 16px rgba(92,77,145,.08)}
+.tool span.tool-ico svg{width:20px;height:20px;stroke-width:1.8}
+.project-thumb>span.project-ico{display:grid;place-items:center;width:84px;height:84px;border-radius:26px;background:rgba(255,255,255,.88);border:1px solid #fff;color:#7558d6;box-shadow:0 16px 34px rgba(80,70,140,.16);font-size:0}
+.project-thumb>span.project-ico svg{width:36px;height:36px;stroke-width:1.6}
+.lb-emoji svg{width:84px;height:84px;color:#7558d6;stroke-width:1.5}

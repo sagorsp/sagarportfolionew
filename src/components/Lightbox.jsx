@@ -62,7 +62,7 @@ export default function Lightbox({ slides, index, onClose, onChange }) {
       <div className="lb-inner" onClick={(e) => e.stopPropagation()}>
         <button className="lb-btn lb-close" onClick={onClose} aria-label="Close"><FiX /></button>
         <div className="lb-stage">
-          {src ? <img src={src} alt={p.title} /> : <div className="lb-emoji" aria-hidden="true">{p.emoji}</div>}
+          {src ? <img src={src} alt={p.title} /> : <div className="lb-emoji" aria-hidden="true">{p.Icon ? <p.Icon /> : p.emoji}</div>}
         </div>
         <div className="lb-caption">
           <h3>{p.title}</h3>

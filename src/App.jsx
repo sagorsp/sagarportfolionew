@@ -11,6 +11,7 @@ import AnimatedNumber from "./components/AnimatedNumber";
 import Tilt from "./components/Tilt";
 import Lightbox from "./components/Lightbox";
 import ExperienceTimeline from "./components/ExperienceTimeline";
+import { toolIcons, projectIcons } from "./components/icons";
 
 // Years of experience is worked out from the experience list, so it stays correct on its own.
 const years = yearsOfExperience(experience);
@@ -21,7 +22,7 @@ const posterItems = posters.map((p) => ({
   id: `poster-${p.file}`, title: p.title, tags: ["Cell X", "Social Media Design"],
   desc: "Product poster created for Cell X.", emoji: "🖼️", images: [`/work/${p.file}.jpg`],
 }));
-const slides = [...posterItems, ...projects].flatMap((p) => (p.images && p.images.length ? p.images : [null]).map((src) => ({ project: p, src })));
+const slides = [...posterItems, ...projects.map((p) => ({ ...p, Icon: projectIcons[p.id] }))].flatMap((p) => (p.images && p.images.length ? p.images : [null]).map((src) => ({ project: p, src })));
 
 const services = [
   { icon: <FiGrid/>, title: "Social Media Management", text: "Strategy, content planning, community engagement and growth across Facebook, Instagram, TikTok and YouTube." },
@@ -135,7 +136,7 @@ function AboutPage() {
 function ServicesPage() {
   return <><main className="page glass"><PageIntro eyebrow="WHAT I DO" title="Services" accent="I Offer" text="Creative, content and growth services designed to help brands communicate clearly and look consistently professional."/>
     <section className="section-pad section-block"><div className="service-grid">{services.map((s)=><Tilt as="article" className="service-card glass-soft" key={s.title}><div className="service-icon">{s.icon}</div><h3>{s.title}</h3><p>{s.text}</p><FiArrowUpRight className="corner-arrow"/></Tilt>)}</div></section>
-    <section className="section-pad section-block"><SectionTitle eyebrow="TOOLS & SKILLS" title="Technologies" accent="I Use"/><div className="tool-strip glass-soft">{tools.map(t=><div className="tool" key={t.name}><span>{t.icon}</span><small>{t.name}</small></div>)}</div><div className="skill-grid">{skills.map(s=><div className="skill-pill" key={s.name}><span>{s.name}</span><b>{s.level}%</b><i><u style={{width:`${s.level}%`}}/></i></div>)}</div></section>
+    <section className="section-pad section-block"><SectionTitle eyebrow="TOOLS & SKILLS" title="Technologies" accent="I Use"/><div className="tool-strip glass-soft">{tools.map(t=>{ const Ico = toolIcons[t.name]; return <div className="tool" key={t.name}><span className="tool-ico">{Ico ? <Ico/> : t.icon}</span><small>{t.name}</small></div>; })}</div><div className="skill-grid">{skills.map(s=><div className="skill-pill" key={s.name}><span>{s.name}</span><b>{s.level}%</b><i><u style={{width:`${s.level}%`}}/></i></div>)}</div></section>
   </main><Footer/></>;
 }
 
@@ -154,7 +155,7 @@ function WorkPage() {
       return <Tilt as="article" className="project-card" key={p.id} role="button" tabIndex={0} aria-label={`Open ${p.title}`}
         onClick={()=>openProject(p.id)}
         onKeyDown={(e)=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openProject(p.id); } }}>
-        <div className={`project-thumb p${(i%3)+1}`}><span>{p.emoji}</span><div className="project-mock"><i/><i/><i/></div>{cover && <img src={cover} alt="" loading="lazy" onError={(e)=>{ e.currentTarget.style.display="none"; }}/>}</div>
+        <div className={`project-thumb p${(i%3)+1}`}><span className="project-ico">{projectIcons[p.id] ? (() => { const Ico = projectIcons[p.id]; return <Ico/>; })() : p.emoji}</span><div className="project-mock"><i/><i/><i/></div>{cover && <img src={cover} alt="" loading="lazy" onError={(e)=>{ e.currentTarget.style.display="none"; }}/>}</div>
         <div className="project-info"><div><h3>{p.title}</h3><small>{p.tags.join(" · ")}</small><p>{p.desc}</p></div><FiArrowUpRight/></div>
       </Tilt>;
     })}</div></section>
